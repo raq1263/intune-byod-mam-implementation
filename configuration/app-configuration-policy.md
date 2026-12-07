@@ -14,16 +14,30 @@ The configuration targets four Microsoft applications:
 
 The objective is to provide a consistent application experience across both mobile platforms while maintaining organisational data protection requirements.
 
-## 2. Application scope
+## 2. Policy configuration
 
-| Application | Platform | Management approach |
-|---|---|---|
-| Microsoft Outlook | iOS and Android | App configuration and APP |
-| Microsoft Teams | iOS and Android | App configuration and APP |
-| Microsoft OneDrive | iOS and Android | App configuration and APP |
-| Microsoft Edge | iOS and Android | App configuration and APP |
+| Setting | Configured value |
+|---|---|
+| Policy technology | Microsoft Entra Conditional Access |
+| User assignment | All users |
+| User exclusions | Dedicated break-glass administrator account |
+| Target resources | All resources |
+| Device platforms | iOS and Android |
+| Grant control | Require app protection policy |
+| Approved client app requirement | Not configured, based on recalled settings |
+| Policy state | Not recalled |
 
-The applications are targeted within the MAM solution scope.
+The policy targeted all users and all resources, with the dedicated break-glass administrator account excluded.
+
+The exclusion prevented the emergency administrator account from being subject to the Conditional Access policies that could otherwise restrict emergency access.
+
+## 6. Security considerations
+
+### Broad user and resource assignment
+
+The policy was configured to target all users and all resources, rather than being restricted to the dedicated `All MAM Users` group or selected cloud applications.
+
+This creates a broad enforcement scope. Before reproducing this configuration in a production tenant, assess the impact on users, applications and access scenarios outside the intended BYOD population.
 
 ## 3. Outlook configuration
 
@@ -85,13 +99,28 @@ The combined approach provides:
 - Controlled access to corporate information
 - Separation of personal and organisational data
 
-## 6. Cross-platform considerations
+## 6. Security considerations
 
-The configuration targets both iOS and Android.
+### Broad user and resource assignment
 
-Although the intended application experience is consistent, individual configuration settings and their behaviour may differ between operating systems.
+The policy was configured to target all users and all resources, rather than being restricted to the dedicated `All MAM Users` group or selected cloud applications.
 
-Platform-specific functionality should therefore be validated independently.
+This creates a broad enforcement scope. Before reproducing this configuration in a production tenant, assess the impact on users, applications and access scenarios outside the intended BYOD population.
+
+### Break-glass account exclusion
+
+A dedicated administrator account was excluded from the Conditional Access policies, App Protection Policies and other applicable policies.
+
+The account served as the break-glass account, providing an emergency administrative access route if standard access controls prevented administrators from accessing the tenant.
+
+Recommended security considerations for this account include:
+
+- Use a dedicated cloud-only emergency access account
+- Protect it with strong authentication appropriate to the organisation's emergency access design
+- Keep credentials securely stored and access tightly controlled
+- Monitor sign-in activity and generate alerts for its use
+- Test emergency access periodically
+- Avoid using the account for routine administration
 
 ## 7. Validation requirements
 
@@ -105,9 +134,3 @@ Platform-specific functionality should therefore be validated independently.
 | Access Edge | Managed browsing available |
 | Corporate data transfer | Governed by APP restrictions |
 | Application protection | Enforced through applicable APP and Conditional Access policies |
-
-## 8. Project status
-
-The application scope and intended configuration are documented based on the original implementation.
-
-Independent reproduction and platform-specific validation remain outstanding.
