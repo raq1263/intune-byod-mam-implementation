@@ -114,9 +114,3 @@ Sign-in logs should be reviewed to confirm:
 - [Microsoft Learn: Require approved client apps or app protection policy](https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-policy-approved-app-or-app-protection)
 - [Microsoft Learn: Conditional Access grant controls](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant)
 - [Microsoft Learn: Conditional Access conditions](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-conditions)
-
-## 10. Project status
-
-The policy's principal configuration has been documented from previous implementation experience.
-
-The original tenant configuration is not currently available for independent verification. Unrecalled settings have been identified rather than assumed.
