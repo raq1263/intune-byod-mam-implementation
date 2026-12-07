@@ -99,8 +99,6 @@ Sign-in logs should be reviewed to confirm:
 | Unsupported mobile application | May fail to satisfy the APP grant control |
 | Emergency access account | Behaviour depends on the configured exclusions |
 
-**Validation status:** Historical configuration documented from recollection. Independent reproduction and testing in a personal tenant have not yet been completed.
-
 ## 8. Known limitations
 
 - Conditional Access does not guarantee that every mobile application supports APP
