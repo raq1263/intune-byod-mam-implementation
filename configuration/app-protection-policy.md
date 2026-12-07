@@ -111,9 +111,3 @@ These controls operate alongside Microsoft Entra Conditional Access, which requi
 - Conditional launch wipe behaviour must be tested on each supported platform
 - Selective wipe should be distinguished from device factory reset
 - Conditional Access and APP assignments must remain aligned
-
-## 9. Project status
-
-Configuration details are documented based on the original implementation.
-
-Independent reproduction and validation of all policy behaviours remain outstanding.
